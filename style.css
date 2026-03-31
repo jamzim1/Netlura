@@ -1,0 +1,248 @@
+/* Reset básico */
+* {
+  margin: 0; /* Remove margens padrão do navegador */
+  padding: 0; /* Remove paddings padrão do navegador */
+  box-sizing: border-box; /* Inclui bordas e padding no cálculo de width/height */
+}
+
+:root {
+  --bg: #161616;
+  --fg: #fff;
+  --card: #222;
+  --text-muted: #b3b3b3;
+  --toggle-bg: #444;
+  --toggle-knob: #fff;
+}
+
+html[data-theme='light'] {
+  --bg: #f4f4f4;
+  --fg: #111;
+  --card: #fff;
+  --text-muted: #666;
+  --toggle-bg: #ddd;
+  --toggle-knob: #111;
+}
+
+/* Corpo da página */
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Fonte padrão Netflix-like */
+  background-color: var(--bg); /* Fundo dinâmico */
+  color: var(--fg); /* Texto dinâmico */
+  min-height: 100vh; /* Ocupa ao menos toda a altura da viewport */
+  display: flex; /* Centra o conteúdo */
+  align-items: center; /* Centra verticalmente */
+  justify-content: center; /* Centra horizontalmente */
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--text-muted);
+  background: linear-gradient(135deg, #ffe57f, #ffb300);
+  color: #1f1f1f;
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.theme-toggle.active {
+  background: linear-gradient(135deg, #3f51b5, #1e88e5);
+  color: #ffffff;
+  border-color: #3d5afe;
+}
+
+/* Main container */
+main {
+  text-align: center; /* Centraliza títulos e conteúdo */
+  max-width: 1200px; /* Limita largura em desktop */
+  padding: 2rem; /* Espaçamento interno */
+}
+
+/* Título */
+h1 {
+  font-size: 3.5rem; /* Tamanho grande como na Netflix */
+  font-weight: 400; /* Peso de fonte leve para o título */
+  margin-bottom: 4rem; /* Espaço entre título e perfis */
+  color: var(--fg); /* Cor do texto do título */
+}
+
+/* Seção */
+section {
+  margin-top: 2rem; /* Espaço superior entre blocos */
+}
+
+/* Navegação de perfis */
+.profiles {
+  list-style: none; /* Remove marcadores da lista */
+  display: flex; /* Grupos de perfis em linha */
+  flex-wrap: wrap; /* Quebra em várias linhas se necessário */
+  justify-content: center; /* Centraliza os grupos */
+  gap: 4rem; /* Espaço entre grupos */
+  padding: 0; /* Remove padding */
+  margin: 0; /* Remove margin */
+  width: 100%;
+}
+
+.profile-group {
+  display: flex; /* Layout do grupo */
+  flex-direction: column; /* Título acima do conteúdo */
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-group h2 {
+  font-size: 1.5rem;
+  color: #fff;
+  margin: 0;
+}
+
+.profile-group ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0;
+  margin: 0;
+}
+
+.profile {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Link do perfil */
+.profile {
+  text-decoration: none; /* Remove sublinhado */
+  display: flex; /* Permite layouts flex internos */
+  flex-direction: column; /* Stacking vertical */
+  align-items: center; /* Centraliza conteúdo */
+  transition: transform 0.2s ease; /* Animação ao passar o mouse */
+}
+
+.profile:hover {
+  transform: scale(1.05); /* Leve zoom no hover */
+}
+
+/* Figure */
+figure {
+  margin: 0; /* Remove margem padrão de figure */
+  display: flex; /* Usado para centralizar o conteúdo interno */
+  flex-direction: column; /* Pilha de imagem + texto */
+  align-items: center; /* Centraliza ambos */
+}
+
+/* Imagem do perfil */
+img {
+  width: 180px; /* Tamanho padrão da foto */
+  border-radius: 5%;
+  height: 180px; /* Proporção quadrada */
+  object-fit: cover; /* Corta a imagem para preencher o contêiner */
+  margin-bottom: 1rem; /* Espaço entre imagem e nome */
+  transition: border 0.2s ease; /* Transição na borda no hover */
+}
+
+.profile:hover img {
+  border: 4px solid #fff; /* Borda branca no hover */
+}
+
+/* Figcaption (nome do perfil) */
+figcaption {
+  font-size: 1.2rem; /* Tamanho do texto do perfil */
+  font-weight: 400; /* Peso do texto */
+  color: var(--text-muted); /* Cor cinza padrão */
+  transition: color 0.2s ease; /* Transição da cor ao passar mouse */
+}
+
+.profile:hover figcaption {
+  color: var(--fg); /* Texto principal no hover */
+}
+
+/* Responsividade - desktop até 1024 */
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .profiles {
+    gap: 3rem;
+  }
+
+  .profile-group h2 {
+    font-size: 1.3rem;
+  }
+
+  img {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+/* Responsividade - tablets e mobile grandes */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .profiles {
+    gap: 2.5rem;
+  }
+
+  .profile-group h2 {
+    font-size: 1.2rem;
+  }
+
+  img {
+    width: 140px;
+    height: 140px;
+  }
+
+  figcaption {
+    font-size: 1.1rem;
+  }
+}
+
+/* Responsividade - mobile pequeno */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .profiles {
+    gap: 2rem;
+  }
+
+  .profile-group h2 {
+    font-size: 1rem;
+  }
+
+  .profile-group ul {
+    gap: 1rem;
+  }
+
+  img {
+    width: 120px;
+    height: 120px;
+  }
+
+  figcaption {
+    font-size: 1rem;
+  }
+}
